@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タイトル画面変更 実機検証レビュー | じゃんぱいあ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #0d0d11;
+      --card-bg: #16161d;
+      --card-inner: #1e1e27;
+      --accent-color: #d6283e;
+      --accent-light: #ef5364;
+      --text-main: #f0e8ec;
+      --text-sub: #a8a4b0;
+      --border-color: #2c2c3a;
+      --success-color: #2e7d32;
+      --success-badge: #4caf50;
+      --warning-bg: rgba(214, 40, 62, 0.12);
+      --warning-border: #d6283e;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --font-ui: "Zen Kaku Gothic New", sans-serif;
+      --font-story: "Shippori Mincho", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background:
+        radial-gradient(circle at 70% 8%, rgba(214, 40, 62, 0.18), transparent 28rem),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+        var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 12px 18px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-family: var(--font-story);
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--success-color);
+      color: #ffffff;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-top: 10px;
+      animation: verification-glow 2.4s ease-in-out infinite;
+    }
+
+    .notice-box {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+
+    .notice-box h3 {
+      font-size: 1rem;
+      color: var(--accent-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notice-box p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      font-size: 1.15rem;
+      color: var(--accent-light);
+      margin-bottom: 14px;
+      border-left: 4px solid var(--accent-color);
+      padding-left: 10px;
+      line-height: 1.2;
+    }
+
+    .content-list {
+      padding-left: 20px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .content-list li {
+      margin-bottom: 8px;
+    }
+
+    .check-list {
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .check-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--success-badge);
+      font-weight: bold;
+    }
+
+    .check-detail {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background: var(--card-inner);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .img-wrapper {
+      width: 100%;
+      background-color: #000000;
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .gallery-caption {
+      padding: 14px 16px;
+    }
+
+    .gallery-caption h3 {
+      font-size: 1rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .meta-table th, .meta-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+    }
+
+    .meta-table th {
+      color: var(--text-sub);
+      width: 38%;
+      font-weight: 500;
+    }
+
+    .meta-table td {
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0 12px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    @keyframes verification-glow {
+      50% { box-shadow: 0 0 14px rgba(76, 175, 80, 0.42); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px 8px;
+      }
+      .section {
+        padding: 16px 12px;
+      }
+      header h1 {
+        font-size: 1.25rem;
+      }
+      .meta-table th {
+        width: 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>タイトル画面変更 実機検証レビュー</h1>
+      <p>Killing Mahjong Battle (じゃんぱいあ)</p>
+      <div class="status-badge">
+        <span>●</span> Unity Play Mode で画面確認済み
+      </div>
+    </header>
+
+    <!-- 注意事項（部屋設定とサーバー仕様について） -->
+    <div class="notice-box">
+      <h3>⚠️ 注意事項</h3>
+      <p>「部屋設定」はUIの入口のみの先行配置です。サーバー仕様・通信契約はまだ変更していません。</p>
+    </div>
+
+    <!-- 変更内容 -->
+    <div class="section">
+      <h2>変更内容</h2>
+      <ul class="content-list">
+        <li><strong>TitleUIManager.cs:</strong> 「ソロ」ボタンを廃止し、メインメニュー項目を「対局する」「設定」「やめる」の3項目に整理。キャッチコピー「彼女の真名を、探しだせ。」を表示。</li>
+        <li><strong>TitleMultiMenuUI.cs:</strong> 「対局する」押下時のメニュー構造を整備。フレンドマッチ画面において「部屋を作る」「あいことばで入る」ボタンおよび案内文言「部屋設定は今後追加予定」を表示。フレンドメニュー展開時は真名の一文が重ならないよう自動制御。</li>
+      </ul>
+    </div>
+
+    <!-- 確認項目と結果 -->
+    <div class="section">
+      <h2>確認項目と結果</h2>
+      <ul class="check-list">
+        <li>
+          <strong>シーン起動:</strong> 画面表示を確認
+          <span class="check-detail">タイトルシーン（Assets/Scenes/タイトルシーン.unity）を Unity Play Mode で起動し、各画面の表示を確認</span>
+        </li>
+        <li>
+          <strong>メイン画面 (main.png):</strong> 「ソロ」ボタン無しを確認
+          <span class="check-detail">不要なソロ区分が非表示化されていることを確認</span>
+        </li>
+        <li>
+          <strong>メイン画面 (main.png):</strong> 「対局する」「設定」「やめる」の表示を確認
+          <span class="check-detail">3項目のメニューおよび左側の菱形マーカーが正しく描画されていることを確認</span>
+        </li>
+        <li>
+          <strong>メイン画面 (main.png):</strong> 「彼女の真名を、探しだせ。」の表示を確認
+          <span class="check-detail">ロゴ下部の所定位置に真名の一文が表示されていることを確認</span>
+        </li>
+        <li>
+          <strong>フレンドマッチ画面 (friend.png):</strong> メニュー項目の表示を確認
+          <span class="check-detail">「対局する」→「フレンドマッチ」選択後、「部屋を作る」「あいことばで入る」「もどる」が表示されていることを確認</span>
+        </li>
+        <li>
+          <strong>フレンドマッチ画面 (friend.png):</strong> 「部屋設定は今後追加予定」の表示を確認
+          <span class="check-detail">キャプション文言がUI内に正しく配置されていることを確認</span>
+        </li>
+        <li>
+          <strong>フレンドマッチ画面 (friend.png):</strong> 真名の一文の重なり防止を確認
+          <span class="check-detail">メニュー展開時に「彼女の真名を、探しだせ。」が非表示となり、文字の重なりが発生しないことを確認</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 実機キャプチャ（スマホ1列対応ギャラリー） -->
+    <div class="section">
+      <h2>実機検証キャプチャ (800×600)</h2>
+      <div class="gallery">
+        <!-- メイン画面 -->
+        <div class="gallery-card">
+          <div class="img-wrapper">
+            <img src="main.png" alt="メイン画面キャプチャ (main.png)" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <h3>1. メイン画面 (main.png)</h3>
+            <p>確認結果: 「ソロ」無し / 「対局する」「設定」「やめる」表示 / 「彼女の真名を、探しだせ。」表示</p>
+          </div>
+        </div>
+
+        <!-- フレンドマッチ画面 -->
+        <div class="gallery-card">
+          <div class="img-wrapper">
+            <img src="friend.png" alt="フレンドマッチ画面キャプチャ (friend.png)" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <h3>2. フレンドマッチ画面 (friend.png)</h3>
+            <p>確認結果: 「フレンドマッチ」「部屋を作る」「あいことばで入る」「部屋設定は今後追加予定」「もどる」表示 / 真名の一文は重ならず非表示</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- メタ情報 -->
+    <div class="section">
+      <h2>検証環境情報</h2>
+      <table class="meta-table">
+        <tr>
+          <th>対象シーン</th>
+          <td>Assets/Scenes/タイトルシーン.unity</td>
+        </tr>
+        <tr>
+          <th>検証モード</th>
+          <td>Unity 6000.2.12f1 Play Mode 実機検証</td>
+        </tr>
+        <tr>
+          <th>画像解像度</th>
+          <td>800 × 600 px</td>
+        </tr>
+        <tr>
+          <th>確認内容</th>
+          <td>Unity Play Mode での画面表示</td>
+        </tr>
+      </table>
+    </div>
+
+    <footer>
+      <p>&copy; Killing Mahjong Battle Project Review</p>
+    </footer>
+  </div>
+</body>
+</html>
