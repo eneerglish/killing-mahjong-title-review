@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="じゃんぱいあ 点数ゲージ後ろのヴァンちゃん旗振り実機録画（スマホ確認用）">
-  <title>点数ゲージ・ヴァンちゃん旗振り（実機動画）</title>
+  <meta name="description" content="じゃんぱいあ 点数ゲージ上のちびヴァンちゃん旗振り実機録画（半分サイズ・ちょこん乗り版）">
+  <title>点数ゲージ・ヴァンちゃん旗振り（半分サイズ・ちょこん乗り版）</title>
   <style>
     :root {
       color-scheme: dark;
@@ -64,48 +64,48 @@
 <body>
   <main>
     <header>
-      <h1>点数ゲージ・ヴァンちゃん旗振り</h1>
+      <h1>点数ゲージ・ヴァンちゃん旗振り（半分サイズ・ちょこん乗り）</h1>
       <p>Unity実機録画（同点 → 青旗 → 赤旗 → 青旗）</p>
     </header>
 
     <h2>1. ゲージ周辺の拡大（スマホ確認用）</h2>
-    <video id="zoom-video" controls autoplay loop muted playsinline preload="auto" poster="poster-zoom.png">
-      <source src="van-gauge-zoom.mp4" type="video/mp4">
+    <video id="zoom-video" controls autoplay loop muted playsinline preload="auto" poster="poster-zoom.png?v=2">
+      <source src="van-gauge-zoom.mp4?v=2" type="video/mp4">
     </video>
     <div class="chapters" aria-label="場面ジャンプ">
       <button type="button" data-target="zoom-video" data-time="0">
         <span>同点</span><small>両旗下げ待機</small>
       </button>
-      <button type="button" data-tone="blue" data-target="zoom-video" data-time="1.8">
+      <button type="button" data-tone="blue" data-target="zoom-video" data-time="1.6">
         <span>自分優勢</span><small>青旗ぱたぱた</small>
       </button>
-      <button type="button" data-tone="red" data-target="zoom-video" data-time="6.1">
+      <button type="button" data-tone="red" data-target="zoom-video" data-time="5.5">
         <span>相手優勢</span><small>赤旗ぱたぱた</small>
       </button>
     </div>
-    <p class="status">ゲージ後ろから両肘をガラス管の上縁について、リードしている側の旗だけをだるそうに手首で振ります。</p>
+    <p class="status">前回の半分の大きさで、ゲージの中央上縁にちょこんと座ってリード側の旗をだるそうに振ります。相手立ち絵の頭とも被りません。</p>
     <p class="direct">
-      <a href="van-gauge-zoom.mp4">拡大MP4を直接開く</a>
-      <a href="van-gauge-zoom.mp4" download="van-gauge-zoom.mp4">保存する</a>
+      <a href="van-gauge-zoom.mp4?v=2">拡大MP4を直接開く</a>
+      <a href="van-gauge-zoom.mp4?v=2" download="van-gauge-zoom-v2.mp4">保存する</a>
     </p>
 
     <h2>2. 対局画面全体（800×600比率）</h2>
-    <video id="full-video" controls loop muted playsinline preload="metadata" poster="poster-full.png">
-      <source src="van-ingame-full.mp4" type="video/mp4">
+    <video id="full-video" controls loop muted playsinline preload="metadata" poster="poster-full.png?v=2">
+      <source src="van-ingame-full.mp4?v=2" type="video/mp4">
     </video>
-    <p class="status">相手立ち絵の頭上と画面上端の収まり、賭け金の吸収から血が溜まる流れ全体です。</p>
+    <p class="status">画面全体でのサイズ感と、相手立ち絵・賭け金しずくとの距離感です。</p>
     <p class="direct">
-      <a href="van-ingame-full.mp4">全体MP4を直接開く</a>
-      <a href="van-ingame-full.mp4" download="van-ingame-full.mp4">保存する</a>
+      <a href="van-ingame-full.mp4?v=2">全体MP4を直接開く</a>
+      <a href="van-ingame-full.mp4?v=2" download="van-ingame-full-v2.mp4">保存する</a>
     </p>
 
     <details>
       <summary>3. Aseprite ドット絵単体の動き確認（比較用）</summary>
-      <video id="sprite-video" controls loop muted playsinline preload="metadata" poster="poster-sprite.png">
-        <source src="van-sprite-demo.mp4" type="video/mp4">
+      <video id="sprite-video" controls loop muted playsinline preload="metadata" poster="poster-sprite.png?v=2">
+        <source src="van-sprite-demo.mp4?v=2" type="video/mp4">
       </video>
       <p class="direct">
-        <a href="van-sprite-demo.mp4">単体MP4を直接開く</a>
+        <a href="van-sprite-demo.mp4?v=2">単体MP4を直接開く</a>
       </p>
     </details>
   </main>
