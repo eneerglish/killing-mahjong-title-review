@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="じゃんぱいあ 点数ゲージ上のちびヴァンちゃん旗振り実機録画（ちらつき修正・横フラフラ＆逆転時のみ高速版）">
-  <title>点数ゲージ・ヴァンちゃん旗振り（横フラフラ＆逆転時高速版）</title>
+  <meta name="description" content="じゃんぱいあ 点数ゲージ上のちびヴァンちゃん 頭上横スイング＆上下バウンド動き確認">
+  <title>点数ゲージ・ヴァンちゃん旗振り（頭上横スイング＆バウンド版）</title>
   <style>
     :root {
       color-scheme: dark;
@@ -26,7 +26,7 @@
     h1 { font-size: clamp(18px, 4.5vw, 25px); line-height: 1.45; margin: 0 0 6px; font-weight: 700; }
     h2 { font-size: clamp(16px, 4vw, 20px); margin: 26px 0 10px; color: var(--gold); font-weight: 700; }
     header p { margin: 0; color: var(--quiet); font-size: 13px; }
-    video {
+    video, img.sheet {
       display: block;
       width: 100%;
       height: auto;
@@ -64,51 +64,46 @@
 <body>
   <main>
     <header>
-      <h1>点数ゲージ・ヴァンちゃん旗振り（ちらつき修正・横フラフラ版）</h1>
-      <p>Unity実機録画（先制：横フラフラ → 逆転：一時高速 → 通常：横フラフラ）</p>
+      <h1>点数ゲージ・ヴァンちゃん旗振り（頭上横スイング＆バウンド版）</h1>
+      <p>Aseprite 13コマ書き出しアニメーション確認（30fps）</p>
     </header>
 
-    <h2>1. ゲージ周辺の拡大（スマホ確認用）</h2>
-    <video id="zoom-video" controls autoplay loop muted playsinline preload="auto" poster="poster-zoom.png?v=3">
-      <source src="van-gauge-zoom.mp4?v=3" type="video/mp4">
+    <h2>1. 動きの拡大確認（先制：横スイング → 逆転：高速回転 → 減速して通常へ）</h2>
+    <video id="zoom-video" controls autoplay loop muted playsinline preload="auto" poster="poster-closeup.png?v=4">
+      <source src="van-swing-closeup.mp4?v=4" type="video/mp4">
     </video>
     <div class="chapters" aria-label="場面ジャンプ">
-      <button type="button" data-tone="blue" data-target="zoom-video" data-time="1.4">
-        <span>① 先制時（通常）</span><small>青旗をゆっくり横にフラフラ</small>
+      <button type="button" data-tone="blue" data-target="zoom-video" data-time="1.0">
+        <span>① 先制（通常）</span><small>ゆったり頭上横スイング</small>
       </button>
-      <button type="button" data-tone="red" data-target="zoom-video" data-time="5.8">
-        <span>② 逆転した瞬間！</span><small>赤旗をパタパタ速く振る</small>
+      <button type="button" data-tone="red" data-target="zoom-video" data-time="4.2">
+        <span>② 逆転した瞬間！</span><small>くるくる高速回転→減速</small>
       </button>
-      <button type="button" data-tone="red" data-target="zoom-video" data-time="8.3">
-        <span>③ 逆転後の通常時</span><small>落ち着いて横にフラフラ</small>
+      <button type="button" data-tone="red" data-target="zoom-video" data-time="6.6">
+        <span>③ 逆転後の通常時</span><small>ゆったり横スイング</small>
       </button>
-      <button type="button" data-tone="blue" data-target="zoom-video" data-time="11.8">
-        <span>④ 再逆転した瞬間！</span><small>青旗を速く振る→横フラフラへ</small>
+      <button type="button" data-tone="blue" data-target="zoom-video" data-time="9.8">
+        <span>④ 再逆転した瞬間！</span><small>青旗を高速回転→減速</small>
       </button>
     </div>
-    <p class="status">Asepriteで袖・羽・顔の干渉ノイズを清書してちらつきを解消し、通常時は旗を左右へゆったりフラフラ振り、点数が逆転した直後の約1.9秒だけパタパタ速く振るようにしました。</p>
+    <p class="status">腕ごと耳の高さで楕円を描き、頭上をぐるりと横切るスイングと旗布の遅れしなり、振り切った瞬間の体の上下バウンド・横髪とスカートの揺れ・反対の手の連動を入れています。</p>
     <p class="direct">
-      <a href="van-gauge-zoom.mp4?v=3">拡大MP4を直接開く</a>
-      <a href="van-gauge-zoom.mp4?v=3" download="van-gauge-zoom-v3.mp4">保存する</a>
+      <a href="van-swing-closeup.mp4?v=4">拡大MP4を直接開く</a>
+      <a href="van-swing-closeup.mp4?v=4" download="van-swing-closeup-v4.mp4">保存する</a>
     </p>
 
-    <h2>2. 対局画面全体（800×600比率）</h2>
-    <video id="full-video" controls loop muted playsinline preload="metadata" poster="poster-full.png?v=3">
-      <source src="van-ingame-full.mp4?v=3" type="video/mp4">
+    <h2>2. ゲージ全体とのサイズバランス</h2>
+    <video id="wide-video" controls autoplay loop muted playsinline preload="metadata" poster="poster-gauge.png?v=4">
+      <source src="van-swing-gauge.mp4?v=4" type="video/mp4">
     </video>
     <p class="direct">
-      <a href="van-ingame-full.mp4?v=3">全体MP4を直接開く</a>
-      <a href="van-ingame-full.mp4?v=3" download="van-ingame-full-v3.mp4">保存する</a>
+      <a href="van-swing-gauge.mp4?v=4">ゲージ全体MP4を直接開く</a>
+      <a href="van-swing-gauge.mp4?v=4" download="van-swing-gauge-v4.mp4">保存する</a>
     </p>
 
     <details>
-      <summary>3. Aseprite ドット絵単体の動き確認（比較用）</summary>
-      <video id="sprite-video" controls loop muted playsinline preload="metadata" poster="poster-sprite.png?v=3">
-        <source src="van-sprite-demo.mp4?v=3" type="video/mp4">
-      </video>
-      <p class="direct">
-        <a href="van-sprite-demo.mp4?v=3">単体MP4を直接開く</a>
-      </p>
+      <summary>3. Aseprite 書き出し全13コマ一覧シート</summary>
+      <img class="sheet" src="twirl-13frames.png?v=4" alt="待機1コマ＋青旗6コマ＋赤旗6コマの一覧" loading="lazy">
     </details>
   </main>
   <script>
